@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Dal proposal: reference design (placeholders)</title>
+<style>
+  @font-face { font-family: "Thmanyah"; src: url("../brand/fonts/thmanyah/thmanyahseriftext-Black.otf"); font-weight: 900; }
+  @font-face { font-family: "Alexandria"; src: url("../brand/fonts/alexandria/static/Alexandria-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Alexandria"; src: url("../brand/fonts/alexandria/static/Alexandria-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: "Alexandria"; src: url("../brand/fonts/alexandria/static/Alexandria-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Alexandria"; src: url("../brand/fonts/alexandria/static/Alexandria-Bold.ttf"); font-weight: 700; }
+
+  :root {
+    --forest: #00432D; --sea: #03875A; --coffee: #68523B; --floral: #FFFDF2;
+    --sea-10: color-mix(in srgb, #03875A 9%, #FFFDF2);
+    --line: rgba(0, 67, 45, .16);
+    --coffee-light: color-mix(in srgb, #68523B 35%, #FFFDF2);
+    --sea-light: color-mix(in srgb, #03875A 55%, #FFFDF2);
+    --sea-pale: color-mix(in srgb, #03875A 35%, #FFFDF2);
+    --forest-card: color-mix(in srgb, #00432D 86%, #FFFDF2);
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #8f8f8f; }
+  body { font-family: "Alexandria", sans-serif; color: var(--forest); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  bdi { unicode-bidi: isolate; }
+  a { color: inherit; text-decoration: none; }
+  h4 { font-family: "Thmanyah"; font-weight: 900; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--floral); break-after: page; }
+  .page.dark { background: var(--forest); color: var(--floral); }
+  .pattern { position: absolute; inset: 0; background: url("../brand/patterns/tiles/tile-light.png") 0 0 / 64mm auto repeat; pointer-events: none; }
+  .dark .pattern { background-image: url("../brand/patterns/tiles/tile-dark.png"); }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .eyebrow { font-weight: 600; font-size: 4.1mm; color: var(--coffee); }
+  .dark .eyebrow { color: var(--coffee-light); }
+  .foot { position: absolute; bottom: 10mm; right: 16mm; left: 16mm; display: flex; justify-content: space-between; font-size: 3.1mm; color: var(--coffee); border-top: .25mm solid var(--line); padding-top: 2.8mm; z-index: 2; }
+  .foot .no { font-weight: 700; color: var(--sea); }
+  .dark .foot { color: rgba(255,253,242,.62); border-top-color: rgba(255,253,242,.16); }
+  .dark .foot .no { color: var(--sea-light); }
+
+  /* ---------- 1 COVER (dark) ---------- */
+  .logos { position: absolute; top: 14mm; right: 16mm; left: 16mm; display: flex; justify-content: space-between; align-items: center; z-index: 3; }
+  .logos .dal { width: 23mm; height: 23mm; }
+  .logos .htu { height: 15mm; }
+  .cover h1 { font-family: "Thmanyah"; font-weight: 900; font-size: 25mm; line-height: 1.12; margin-top: 2mm; }
+  .tagline { font-weight: 500; font-size: 4.9mm; line-height: 1.65; margin-top: 2.5mm; max-width: 160mm; }
+  .dates { display: flex; gap: 3mm; margin-top: 6.5mm; flex-wrap: wrap; }
+  .pill { display: flex; align-items: center; gap: 2.4mm; border-radius: 10mm; padding: 2.1mm 4.6mm; font-size: 3.6mm; font-weight: 500; background: var(--sea); color: var(--floral); }
+  .pill b { font-weight: 700; }
+  .hijri { margin-top: 3mm; font-size: 3.2mm; color: var(--coffee-light); }
+  .cover .hero { position: absolute; top: 0; left: 0; right: 0; height: 192mm; z-index: 0; }
+  .cover .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,67,45,.70) 0%, rgba(0,67,45,.12) 26%, rgba(0,67,45,.18) 58%, rgba(0,67,45,1) 99%); }
+  .cover .pattern { z-index: 1; -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 57%, #000 71%); mask-image: linear-gradient(to bottom, transparent 0, transparent 57%, #000 71%); }
+  .cover .head { position: absolute; top: 167mm; right: 16mm; left: 16mm; z-index: 2; }
+  .prepared { position: absolute; bottom: 26mm; right: 16mm; display: flex; gap: 3mm; align-items: baseline; font-size: 3.8mm; font-weight: 500; z-index: 2; }
+  .prepared .name { border-bottom: .3mm dashed var(--coffee-light); min-width: 62mm; color: var(--coffee-light); padding-bottom: .8mm; font-weight: 400; }
+  .cover .foot { bottom: 11mm; }
+
+  /* ---------- inner pages ---------- */
+  .page-head { position: absolute; top: 12mm; right: 16mm; left: 16mm; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+  .page-head .dal { width: 12mm; height: 12mm; }
+  .page-head .htu { height: 8.5mm; }
+  .inner .content { position: absolute; top: 31mm; right: 16mm; left: 16mm; bottom: 23mm; display: flex; flex-direction: column; z-index: 1; }
+  .inner h2 { font-family: "Thmanyah"; font-weight: 900; font-size: 14.5mm; line-height: 1.15; margin-top: 2.5mm; }
+  .inner .lead { font-size: 5mm; font-weight: 600; color: var(--sea); margin-top: 2.6mm; line-height: 1.6; }
+  .inner .desc { font-size: 3.9mm; line-height: 1.95; margin-top: 3.5mm; max-width: 168mm; text-wrap: pretty; }
+  .inner .photo { flex: 1 1 auto; min-height: 62mm; max-height: 118mm; margin-top: 5mm; border-radius: 4mm; overflow: hidden; }
+
+  /* 2 about */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; margin-top: 6mm; }
+  .stat { background: var(--sea-10); border-radius: 3mm; padding: 3.4mm 4.2mm; min-height: 25mm; display: flex; flex-direction: column; justify-content: center; }
+  .stat .num { font-family: "Thmanyah"; font-weight: 900; font-size: 10mm; line-height: 1.05; }
+  .stat .k { font-size: 3.05mm; font-weight: 600; color: var(--coffee); margin-top: 1.2mm; line-height: 1.45; }
+  .stat.big { background: var(--forest); color: var(--floral); }
+  .stat.big .k { color: var(--coffee-light); }
+  .asof { font-size: 2.9mm; color: var(--coffee); margin-top: 2.2mm; }
+  .uni { display: flex; align-items: stretch; gap: 5mm; margin-top: 6mm; padding: 5mm 6mm; border: .35mm solid var(--line); border-radius: 4mm; background: rgba(255,253,242,.75); }
+  .uni .acc { width: 1.2mm; flex: none; border-radius: 1mm; background: #E7363F; }
+  .uni .t { font-family: "Thmanyah"; font-weight: 900; font-size: 5.6mm; }
+  .uni .d { font-size: 3.55mm; line-height: 1.85; margin-top: 1mm; text-wrap: pretty; }
+
+  /* 3 journey */
+  .journey { list-style: none; margin-top: 7mm; position: relative; display: flex; flex-direction: column; gap: 6mm; flex: 1; min-height: 0; }
+  .journey::before { content: ""; position: absolute; right: 2.25mm; top: 4mm; bottom: 4mm; width: .5mm; background: var(--sea); opacity: .4; }
+  .journey li { display: grid; grid-template-columns: 5mm 1fr 92mm; column-gap: 6mm; flex: 1; min-height: 0; }
+  .journey .node { width: 5mm; height: 5mm; border-radius: 50%; background: var(--sea); box-shadow: 0 0 0 1.4mm var(--floral); align-self: center; position: relative; z-index: 1; }
+  .journey .txt { align-self: center; }
+  .journey .when { font-weight: 700; font-size: 3.6mm; color: var(--sea); }
+  .journey .when .hj { display: block; font-weight: 400; font-size: 3mm; color: var(--coffee); margin-top: .6mm; }
+  .journey h4 { font-size: 7.2mm; line-height: 1.25; margin-top: 2mm; }
+  .journey p { font-size: 3.7mm; line-height: 1.8; margin-top: 1.6mm; text-wrap: pretty; }
+  .journey .meta { margin-top: 3mm; display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.5mm 4mm; font-size: 3.2mm; color: var(--coffee); }
+  .journey .meta .num { font-family: "Thmanyah"; font-weight: 900; font-size: 6.2mm; color: var(--forest); margin-inline-end: 1.2mm; }
+  .journey .meta .by b { color: var(--forest); font-weight: 600; }
+  .journey .ph { border-radius: 3.5mm; overflow: hidden; height: 100%; }
+
+  /* 4 programs */
+  .programs { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 5mm; margin-top: 7mm; align-content: start; }
+  .prog .ph { aspect-ratio: 5 / 4; border-radius: 3.5mm; overflow: hidden; }
+  .prog h4 { font-size: 6.4mm; margin-top: 3.6mm; line-height: 1.3; }
+  .prog p { font-size: 3.6mm; line-height: 1.8; margin-top: 1.2mm; text-wrap: pretty; }
+
+  /* 5 event */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; margin-top: 6mm; }
+  .fact { background: var(--sea-10); border-radius: 3mm; padding: 3.2mm 4.4mm; min-height: 25mm; display: flex; flex-direction: column; justify-content: center; }
+  .fact .k { font-size: 3.05mm; color: var(--coffee); font-weight: 600; }
+  .fact .v { font-size: 3.9mm; font-weight: 600; margin-top: .8mm; line-height: 1.5; text-wrap: balance; }
+  .fact.big { background: var(--forest); color: var(--floral); }
+  .fact.big .num { font-family: "Thmanyah"; font-size: 12mm; line-height: 1.05; }
+  .fact.big .k { color: var(--coffee-light); }
+  h3.sec { font-family: "Thmanyah"; font-weight: 900; font-size: 6.6mm; margin-top: 7mm; }
+  .timeline { list-style: none; display: flex; margin-top: 5.5mm; position: relative; }
+  .timeline::before { content: ""; position: absolute; top: 4.4mm; right: 10%; left: 10%; height: .5mm; background: var(--sea); opacity: .45; }
+  .timeline li { flex: 1; text-align: center; position: relative; }
+  .timeline .dot { width: 9mm; height: 9mm; border-radius: 50%; background: var(--sea); color: var(--floral); display: flex; align-items: center; justify-content: center; margin: 0 auto; font-weight: 700; font-size: 3.6mm; position: relative; z-index: 1; box-shadow: 0 0 0 1.6mm var(--floral); }
+  .timeline .d { font-weight: 700; font-size: 3.7mm; margin-top: 3.2mm; }
+  .timeline .t { font-size: 3.35mm; margin-top: .8mm; color: var(--coffee); }
+  .highlights { display: flex; gap: 3.5mm; margin-top: 7.5mm; }
+  .highlight { flex: 1; background: var(--forest); color: var(--floral); border-radius: 4mm; padding: 5mm 6mm; display: flex; gap: 6mm; align-items: center; }
+  .highlight .hk { font-family: "Thmanyah"; font-weight: 900; font-size: 6.2mm; white-space: nowrap; }
+  .highlight .hv { font-size: 3.8mm; line-height: 1.85; }
+
+  /* 6 why */
+  .why .photo { min-height: 60mm; max-height: 86mm; margin-top: 6mm; }
+  .reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; margin-top: 6mm; }
+  .reason { background: var(--sea-10); border-radius: 3.5mm; padding: 5mm 5.5mm; }
+  .reason .n { font-family: "Thmanyah"; font-weight: 900; font-size: 7mm; color: var(--sea); line-height: 1; }
+  .reason h4 { font-size: 5.6mm; margin-top: 2.4mm; line-height: 1.3; }
+  .reason p { font-size: 3.55mm; line-height: 1.8; margin-top: 1.2mm; text-wrap: pretty; }
+  .sponsors { margin-top: 7mm; }
+  .sponsors .st { font-weight: 700; font-size: 3.8mm; color: var(--coffee); display: flex; align-items: center; gap: 3mm; }
+  .sponsors .st::after { content: ""; flex: 1; height: .25mm; background: var(--line); }
+  .logo-row { display: flex; gap: 4mm; margin-top: 4mm; }
+  .logo-ph { flex: 1; height: 17mm; border: .35mm dashed rgba(104,82,59,.45); border-radius: 3mm; display: flex; align-items: center; justify-content: center; font-size: 3.2mm; color: var(--coffee); background: rgba(255,253,242,.8); }
+
+  /* 7 support */
+  .need { display: grid; grid-template-columns: 62mm 1fr; gap: 4.5mm; margin-top: 7mm; }
+  .total { background: var(--forest); color: var(--floral); border-radius: 4mm; padding: 5mm 6mm; display: flex; flex-direction: column; justify-content: center; }
+  .total .num { font-family: "Thmanyah"; font-weight: 900; font-size: 13mm; line-height: 1.05; display: flex; align-items: baseline; gap: 2mm; }
+  .total .num small { font-family: "Alexandria"; font-weight: 600; font-size: 4.2mm; }
+  .total .k { font-size: 3.2mm; font-weight: 600; color: var(--coffee-light); margin-top: 1.8mm; }
+  .split { background: var(--sea-10); border-radius: 4mm; padding: 4.6mm 5.5mm; display: flex; flex-direction: column; justify-content: center; }
+  .split .k { font-size: 3.2mm; font-weight: 600; color: var(--coffee); }
+  .bar { display: flex; height: 3.6mm; border-radius: 2mm; overflow: hidden; margin-top: 2.6mm; gap: .7mm; }
+  .bar span { display: block; }
+  .legend { list-style: none; display: flex; flex-direction: column; gap: 1.4mm; margin-top: 3mm; font-size: 3.3mm; }
+  .legend li { display: flex; align-items: center; gap: 2.2mm; }
+  .legend i { width: 2.8mm; height: 2.8mm; border-radius: .8mm; flex: none; }
+  .legend b { margin-inline-start: auto; font-weight: 700; }
+  .c1 { background: var(--forest); } .c2 { background: var(--sea); } .c3 { background: var(--coffee-light); }
+  .common { margin-top: 6.5mm; display: flex; flex-wrap: wrap; gap: 2.2mm; align-items: center; }
+  .common .k { font-weight: 700; font-size: 3.6mm; margin-inline-end: 1mm; }
+  .chip { font-size: 3.2mm; padding: 1.5mm 3.4mm; border-radius: 10mm; border: .3mm solid var(--sea); background: rgba(255,253,242,.85); }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; margin-top: 6.5mm; }
+  .role { border: .35mm solid var(--line); border-radius: 4mm; padding: 5.4mm 6mm; background: rgba(255,253,242,.9); display: flex; flex-direction: column; }
+  .role .top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .role h4 { font-size: 6.4mm; line-height: 1.3; }
+  .role .amt { font-family: "Thmanyah"; font-weight: 900; font-size: 6.2mm; color: var(--sea); white-space: nowrap; }
+  .role .amt small { font-family: "Alexandria"; font-weight: 600; font-size: 3.2mm; margin-inline-start: 1mm; }
+  .role .type { font-size: 3mm; font-weight: 600; color: var(--coffee); margin-top: .6mm; }
+  .role .covers { font-size: 3.7mm; line-height: 1.75; margin-top: 2.6mm; text-wrap: pretty; }
+  .role .perks { list-style: none; margin-top: 3.4mm; display: flex; flex-direction: column; gap: 1.7mm; font-size: 3.45mm; }
+  .role .perks li { display: flex; gap: 2.4mm; align-items: baseline; }
+  .role .perks li::before { content: ""; flex: none; width: 1.4mm; height: 2.6mm; border: solid var(--sea); border-width: 0 .5mm .5mm 0; transform: rotate(45deg) translateY(-.4mm); }
+  .badge { font-size: 3mm; font-weight: 700; padding: 1.2mm 3.2mm; border-radius: 10mm; background: var(--coffee); color: var(--floral); white-space: nowrap; }
+  .role.taken { background: transparent; border-style: dashed; }
+  .role.taken h4, .role.taken .type, .role.taken .covers, .role.taken .perks { opacity: .5; }
+  .closing { margin-top: auto; padding-top: 6mm; display: flex; justify-content: center; align-items: center; font-family: "Thmanyah"; font-weight: 900; font-size: 11mm; color: var(--forest); }
+  .closing img { height: 14.5mm; width: 14.5mm; margin-right: -.7mm; margin-left: 1.6mm; }
+
+  /* 8 contact (dark) */
+  .contact h2 { font-size: 19mm; }
+  .contact .lead { color: var(--sea-pale); font-size: 5.2mm; line-height: 1.7; margin-top: 3mm; max-width: 160mm; text-wrap: balance; }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 10mm; }
+  .steps li { background: var(--forest-card); border-radius: 4mm; padding: 5mm 5.2mm; }
+  .steps .n { width: 9mm; height: 9mm; border-radius: 50%; background: var(--sea); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 3.8mm; }
+  .steps h4 { font-size: 5.6mm; margin-top: 3.4mm; line-height: 1.3; }
+  .steps p { font-size: 3.4mm; line-height: 1.75; margin-top: 1.2mm; color: rgba(255,253,242,.78); text-wrap: pretty; }
+  .deadline { margin-top: 6mm; background: var(--floral); color: var(--forest); border-radius: 4mm; padding: 4.6mm 6mm; display: flex; align-items: baseline; gap: 2mm 4mm; flex-wrap: wrap; }
+  .deadline .k { font-weight: 600; font-size: 3.8mm; color: var(--coffee); }
+  .deadline b { font-family: "Thmanyah"; font-weight: 900; font-size: 7mm; }
+  .deadline .hj { font-size: 3.2mm; color: var(--coffee); }
+  .contacts { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 4mm; margin-top: 6mm; }
+  .contacts .c { border: .35mm solid rgba(255,253,242,.24); border-radius: 4mm; padding: 4.4mm 5mm; display: flex; flex-direction: column; gap: 1.4mm; }
+  .contacts .k { font-size: 3mm; color: var(--coffee-light); font-weight: 600; }
+  .contacts .v { font-size: 3.8mm; font-weight: 600; align-self: flex-start; }
+  .bye { margin-block: auto; display: flex; flex-direction: column; align-items: center; gap: 3.5mm; }
+  .bye img { width: 28mm; height: 28mm; }
+  .bye .t { font-family: "Thmanyah"; font-weight: 900; font-size: 7mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER (dark) -->
+<section class="page cover dark">
+  <div class="pattern"></div>
+  <div class="hero ph"><img src="placeholders/p12.jpg" alt="" style="object-position:50% 58%"></div>
+  <div class="logos">
+    <img class="dal" src="../brand/logo/Dal%20logo/SVG/Dark%20-%20wo-%20BGsvg.svg" alt="">
+    <img class="htu" src="../brand/htu/htu-logo-white.svg" alt="">
+  </div>
+  <div class="head">
+    <div class="eyebrow">مقترح شراكة ورعاية · <bdi>2026</bdi></div>
+    <h1>زاد القلوب</h1>
+    <p class="tagline">مسابقة لحفظ القرآن الكريم وأسبوعٌ من الفعاليات الجامعية</p>
+    <div class="dates">
+      <div class="pill"><span>اختبارات الحفظ</span><b>9–10 ديسمبر</b></div>
+      <div class="pill"><span>أسبوع دال</span><b>13–17 ديسمبر</b></div>
+    </div>
+    <div class="hijri" data-hijri="2026-12-09,2026-12-17"></div>
+  </div>
+  <div class="prepared">مقدّم إلى <span class="name">اسم الجهة الراعية</span></div>
+  <div class="foot"><span>مبادرة دال · جامعة الحسين التقنية، عمّان</span><bdi>@dal_htu</bdi></div>
+</section>
+
+<!-- 2 ABOUT -->
+<section class="page inner about">
+  <div class="pattern"></div>
+  <div class="page-head">
+    <img class="dal" src="../brand/logo/Dal%20logo/SVG/Light%20-%20wo-%20BGsvg.svg" alt="">
+    <img class="htu" src="../brand/htu/htu-logo.svg" alt="">
+  </div>
+  <div class="content">
+    <div class="eyebrow">من نحن</div>
+    <h2>مبادرة دال</h2>
+    <div class="lead">نقرّب طلاب الجامعة من القرآن الكريم</div>
+    <p class="desc">مبادرة طلابية في جامعة الحسين التقنية، تقرّب الطلاب من القرآن الكريم وقيمه عبر حلقات الحفظ والتلاوة، والجلسات الحوارية، والمسابقات والأنشطة التفاعلية.</p>
+    <div class="photo ph"><img src="placeholders/p01.jpg" alt="" style="object-position:50% 60%"></div>
+    <div class="stats">
+      <div class="stat big"><div class="num"><bdi>500+</bdi></div><div class="k">عضو في مجتمع دال</div></div>
+      <div class="stat"><div class="num"><bdi>2,628</bdi></div><div class="k">متابع على إنستغرام</div></div>
+      <div class="stat"><div class="num"><bdi>3</bdi></div><div class="k">فعاليات كبرى</div></div>
+      <div class="stat"><div class="num"><bdi>470+</bdi></div><div class="k">حضور في فعالياتنا</div></div>
+    </div>
+    <div class="asof">الأرقام حتى ديسمبر <bdi>2026</bdi></div>
+    <div class="uni">
+      <div class="acc"></div>
+      <div><div class="t">جامعة الحسين التقنية</div><div class="d">جامعة أردنية أُسّست بمبادرة من مؤسسة ولي العهد، وتجمع بين التعليم التطبيقي والمهارات العملية والابتكار في بيئة جامعية نشطة.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>مبادرة دال · مقترح شراكة ورعاية</span><span class="no">02</span></div>
+</section>
+
+<!-- 3 JOURNEY -->
+<section class="page inner">
+  <div class="pattern"></div>
+  <div class="page-head">
+    <img class="dal" src="../brand/logo/Dal%20logo/SVG/Light%20-%20wo-%20BGsvg.svg" alt="">
+    <img class="htu" src="../brand/htu/htu-logo.svg" alt="">
+  </div>
+  <div class="content">
+    <div class="eyebrow">مسيرتنا</div>
+    <h2>أثرٌ يمتدّ أبعد من اللقاء</h2>
+    <ol class="journey">
+      <li>
+        <div class="node"></div>
+        <div class="txt">
+          <div class="when">4 ديسمبر <bdi>2025</bdi><span class="hj" data-hijri-plain="2025-12-04"></span></div>
+          <h4>قد أفلح من زكّاها</h4>
+          <p>لقاء عن تزكية النفس، كُرّم في ختامه الفائزون في مسابقته.</p>
+          <div class="meta"><span><span class="num"><bdi>120+</bdi></span>حضور</span></div>
+        </div>
+        <div class="ph"><img src="placeholders/p13.jpg" alt="" style="object-position:50% 45%"></div>
+      </li>
+      <li>
+        <div class="node"></div>
+        <div class="txt">
+          <div class="when">14 مايو <bdi>2026</bdi><span class="hj" data-hijri-plain="2026-05-14"></span></div>
+          <h4>بوصلة الطالب</h4>
+          <p>جلسات حوارية في فهم الذات، ومسابقة خُتمت بإعلان الفائزين.</p>
+          <div class="meta"><span><span class="num"><bdi>200+</bdi></span>حضور</span><span class="by">بدعم من <b>اسم الجهة الداعمة</b></span></div>
+        </div>
+        <div class="ph"><img src="placeholders/p08.jpg" alt="" style="object-position:50% 58%"></div>
+      </li>
+      <li>
+        <div class="node"></div>
+        <div class="txt">
+          <div class="when">19 أغسطس <bdi>2026</bdi><span class="hj" data-hijri-plain="2026-08-19"></span></div>
+          <h4>محراب الفاتحة</h4>
+          <p>لقاء حول سورة الفاتحة، تبعته أنشطة تفاعلية في مجموعات.</p>
+          <div class="meta"><span><span class="num"><bdi>150+</bdi></span>حضور</span></div>
+        </div>
+        <div class="ph"><img src="placeholders/p05.jpg" alt="" style="object-position:50% 50%"></div>
+      </li>
+    </ol>
+  </div>
+  <div class="foot"><span>مبادرة دال · مقترح شراكة ورعاية</span><span class="no">03</span></div>
+</section>
+
+<!-- 4 PROGRAMS -->
+<section class="page inner">
+  <div class="pattern"></div>
+  <div class="page-head">
+    <img class="dal" src="../brand/logo/Dal%20logo/SVG/Light%20-%20wo-%20BGsvg.svg" alt="">
+    <img class="htu" src="../brand/htu/htu-logo.svg" alt="">
+  </div>
+  <div class="content">
+    <div class="eyebrow">برامجنا</div>
+    <h2>كيف نقرّب الطلاب من القرآن</h2>
+    <div class="lead">برامج على مدار العام، تجمع الحفظ والفهم والتفاعل</div>
+    <div class="programs">
+      <div class="prog"><div class="ph"><img src="placeholders/p07.jpg" alt="" style="object-position:50% 42%"></div><h4>حلقات الحفظ والتلاوة</h4><p>حلقات يتابع فيها الطلاب حفظهم وتلاوتهم خطوةً بخطوة.</p></div>
+      <div class="prog"><div class="ph"><img src="placeholders/p11.jpg" alt="" style="object-position:50% 50%"></div><h4>الجلسات الحوارية</h4><p>لقاءات مفتوحة تربط معاني القرآن بحياة الطالب الجامعية.</p></div>
+      <div class="prog"><div class="ph"><img src="placeholders/p03.jpg" alt="" style="object-position:50% 40%"></div><h4>المسابقات القرآنية</h4><p>مسابقات في الحفظ تُختتم بتكريم الفائزين أمام مجتمع الجامعة.</p></div>
+      <div class="prog"><div class="ph"><img src="placeholders/p06.jpg" alt="" style="object-position:50% 55%"></div><h4>الأنشطة التفاعلية</h4><p>تحديات وأنشطة جماعية تجعل التعلّم تجربة مشتركة.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>مبادرة دال · مقترح شراكة ورعاية</span><span class="no">04</span></div>
+</section>
+
+<!-- 5 EVENT -->
+<section class="page inner">
+  <div class="pattern"></div>
+  <div class="page-head">
+    <img class="dal" src="../brand/logo/Dal%20logo/SVG/Light%20-%20wo-%20BGsvg.svg" alt="">
+    <img class="htu" src="../brand/htu/htu-logo.svg" alt="">
+  </div>
+  <div class="content">
+    <div class="eyebrow">عن الفعالية</div>
+    <h2>زاد القلوب</h2>
+    <div class="lead">أسبوعٌ من القرآن والتفاعل</div>
+    <p class="desc">مسابقة قرآنية تبدأ باختبارات الحفظ، وترافقها فعاليات دال وجلساتها وتحدياتها، وتُختتم بتكريم الفائزين أمام مجتمع الجامعة.</p>
+    <div class="facts">
+      <div class="fact big"><div class="num"><bdi>200+</bdi></div><div class="k">حضور متوقع</div></div>
+      <div class="fact"><div class="k">المكان</div><div class="v">جامعة الحسين التقنية، عمّان</div></div>
+      <div class="fact"><div class="k">الفئة المستهدفة</div><div class="v">طلاب الجامعة ومحبّو الحفظ</div></div>
+    </div>
+    <div class="photo ph"><img src="placeholders/p02.jpg" alt="" style="object-position:50% 33%"></div>
+    <h3 class="sec">البرنامج</h3>
+    <ol class="timeline">
+      <li><div class="dot">1</div><div class="d">9–10 ديسمبر</div><div class="t">اختبارات الحفظ</div></li>
+      <li><div class="dot">2</div><div class="d">13 ديسمبر</div><div class="t">انطلاق الفعاليات</div></li>
+      <li><div class="dot">3</div><div class="d">14–15 ديسمبر</div><div class="t">جلسات وتحديات</div></li>
+      <li><div class="dot">4</div><div class="d">16 ديسمبر</div><div class="t">أنشطة تفاعلية</div></li>
+      <li><div class="dot">5</div><div class="d">17 ديسمبر</div><div class="t">حفل الختام</div></li>
+    </ol>
+    <div class="highlights"><div class="highlight"><div class="hk">لحظة الختام</div><div class="hv">حفل تكريم رسمي للفائزين بالمراكز الأولى، بحضور الطلاب وممثلي الجامعة.</div></div></div>
+  </div>
+  <div class="foot"><span>مبادرة دال · مقترح شراكة ورعاية</span><span class="no">05</span></div>
+</section>
+
+<!-- 6 WHY -->
+<section class="page inner why">
+  <div class="pattern"></div>
+  <div class="page-head">
+    <img class="dal" src="../brand/logo/Dal%20logo/SVG/Light%20-%20wo-%20BGsvg.svg" alt="">
+    <img class="htu" src="../brand/htu/htu-logo.svg" alt="">
+  </div>
+  <div class="content">
+    <div class="eyebrow">لماذا دال؟</div>
+    <h2>حضورٌ في قلب المجتمع الطلابي</h2>
+    <div class="photo ph"><img src="placeholders/p10.jpg" alt="" style="object-position:50% 50%"></div>
+    <div class="reasons">
+      <div class="reason"><div class="n"><bdi>01</bdi></div><h4>جمهور شبابي متفاعل</h4><p>طلاب جامعة تقنية يحضرون فعالياتنا ويتابعون محتوانا.</p></div>
+      <div class="reason"><div class="n"><bdi>02</bdi></div><h4>اسمٌ يقترن بالخير</h4><p>يرتبط اسمكم بعمل يخدم القرآن الكريم وأهله في الجامعة.</p></div>
+      <div class="reason"><div class="n"><bdi>03</bdi></div><h4>ظهور موثّق</h4><p>نوثّق الشراكة بالصور والمنشورات وشهادة شكر رسمية.</p></div>
+      <div class="reason"><div class="n"><bdi>04</bdi></div><h4>دعم على قدر استطاعتكم</h4><p>تختارون الدور الذي يناسبكم، نقديًا أو عينيًا.</p></div>
+    </div>
+    <div class="sponsors">
+      <div class="st">جهات دعمت فعالياتنا</div>
+      <div class="logo-row"><div class="logo-ph">شعار</div><div class="logo-ph">شعار</div><div class="logo-ph">شعار</div><div class="logo-ph">شعار</div><div class="logo-ph">شعار</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>مبادرة دال · مقترح شراكة ورعاية</span><span class="no">06</span></div>
+</section>
+
+<!-- 7 SUPPORT -->
+<section class="page inner support">
+  <div class="pattern"></div>
+  <div class="page-head">
+    <img class="dal" src="../brand/logo/Dal%20logo/SVG/Light%20-%20wo-%20BGsvg.svg" alt="">
+    <img class="htu" src="../brand/htu/htu-logo.svg" alt="">
+  </div>
+  <div class="content">
+    <div class="eyebrow">كيف تدعم الفعالية؟</div>
+    <h2>كونوا شركاء زاد القلوب</h2>
+    <div class="lead">اختاروا الدور الذي يناسبكم، نقديًا أو عينيًا.</div>
+    <div class="need">
+      <div class="total"><div class="num"><bdi>1,500</bdi><small>دينار</small></div><div class="k">إجمالي الدعم النقدي المطلوب</div></div>
+      <div class="split">
+        <div class="k">أين يذهب الدعم</div>
+        <div class="bar"><span class="c1" style="flex:1000"></span><span class="c2" style="flex:300"></span><span class="c3" style="flex:200"></span></div>
+        <ul class="legend">
+          <li><i class="c1"></i>جوائز المراكز الأولى<b><bdi>1,000</bdi></b></li>
+          <li><i class="c2"></i>الدروع والشهادات<b><bdi>300</bdi></b></li>
+          <li><i class="c3"></i>حفل التكريم<b><bdi>200</bdi></b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="common"><span class="k">يحصل كل راعٍ على:</span><span class="chip">شعاركم على مواد الفعالية</span><span class="chip">ذكركم في منشورات دال</span><span class="chip">الإشارة إليكم في حفل الختام</span><span class="chip">شهادة شكر رسمية</span></div>
+    <div class="roles">
+      <div class="role">
+        <div class="top"><h4>راعي الجوائز</h4><span class="amt"><bdi>1,000</bdi><small>دينار</small></span></div>
+        <div class="type">دعم نقدي</div>
+        <p class="covers">جوائز المراكز الأولى في المسابقة.</p>
+        <ul class="perks"><li>تسليم الجوائز للفائزين في الحفل</li><li>منشور شكر خاص على إنستغرام</li></ul>
+      </div>
+      <div class="role">
+        <div class="top"><h4>راعي التكريم</h4><span class="amt"><bdi>500</bdi><small>دينار</small></span></div>
+        <div class="type">دعم نقدي</div>
+        <p class="covers">دروع الفائزين وشهاداتهم وحفل التكريم.</p>
+        <ul class="perks"><li>شعاركم على شاشة حفل الختام</li></ul>
+      </div>
+      <div class="role taken">
+        <div class="top"><h4>راعي المأكولات</h4><span class="badge">محجوز</span></div>
+        <div class="type">رعاية عينية</div>
+        <p class="covers">وجبات خفيفة وتوزيعات خلال أسبوع دال.</p>
+        <ul class="perks"><li>ذكركم في ركن الضيافة</li></ul>
+      </div>
+      <div class="role">
+        <div class="top"><h4>راعي القهوة والمشروبات</h4></div>
+        <div class="type">رعاية عينية</div>
+        <p class="covers">قهوة ومشروبات ساخنة ومياه للمشاركين.</p>
+        <ul class="perks"><li>ركن ضيافة يحمل هويتكم</li></ul>
+      </div>
+    </div>
+    <div class="closing"><span>الـ</span><img src="../brand/logo/Dal%20logo/SVG/Light%20-%20wo-%20BGsvg.svg" alt="دال"><span>كفاعله</span></div>
+  </div>
+  <div class="foot"><span>مبادرة دال · مقترح شراكة ورعاية</span><span class="no">07</span></div>
+</section>
+
+<!-- 8 CONTACT (dark) -->
+<section class="page inner dark contact">
+  <div class="pattern"></div>
+  <div class="page-head">
+    <img class="dal" src="../brand/logo/Dal%20logo/SVG/Dark%20-%20wo-%20BGsvg.svg" alt="">
+    <img class="htu" src="../brand/htu/htu-logo-white.svg" alt="">
+  </div>
+  <div class="content">
+    <div class="eyebrow">تواصل معنا</div>
+    <h2>لنصنع الأثر معًا</h2>
+    <p class="lead">يسعدنا أن تكونوا شركاء في زاد القلوب، وداعمين لمسيرة الحفظ والأثر.</p>
+    <ol class="steps">
+      <li><div class="n">1</div><h4>تواصلوا معنا</h4><p>بالبريد الإلكتروني أو على إنستغرام.</p></li>
+      <li><div class="n">2</div><h4>اختاروا دوركم</h4><p>نقديًا أو عينيًا، كاملًا أو بمساهمة جزئية.</p></li>
+      <li><div class="n">3</div><h4>نوثّق الشراكة</h4><p>نؤكّد التفاصيل ونجهّز ظهوركم في الفعالية.</p></li>
+    </ol>
+    <div class="deadline"><span class="k">آخر موعد لتأكيد الرعاية</span><b>1 ديسمبر <bdi>2026</bdi></b><span class="hj" data-hijri="2026-12-01"></span></div>
+    <div class="contacts">
+      <a class="c" href="mailto:name@example.com"><span class="k">البريد الإلكتروني</span><bdi class="v">name@example.com</bdi></a>
+      <a class="c" href="https://www.instagram.com/dal_htu/"><span class="k">إنستغرام</span><bdi class="v">@dal_htu</bdi></a>
+      <div class="c"><span class="k">منسّق الرعاية</span><span class="v">اسم المنسّق</span></div>
+    </div>
+    <div class="bye"><img src="../brand/logo/Dal%20logo/SVG/Dark%20-%20wo-%20BGsvg.svg" alt=""><div class="t">شكرًا لاهتمامكم</div></div>
+  </div>
+  <div class="foot"><span>مبادرة دال · جامعة الحسين التقنية، عمّان</span><span class="no">08</span></div>
+</section>
+
+<script>
+  const hijri = new Intl.DateTimeFormat("ar-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "long", year: "numeric" });
+  const toDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+  document.querySelectorAll("[data-hijri]").forEach(el => {
+    const [a, b] = el.dataset.hijri.split(",").map(toDate);
+    el.textContent = "الموافق " + (b ? hijri.formatRange(a, b) : hijri.format(a));
+  });
+  document.querySelectorAll("[data-hijri-plain]").forEach(el => { el.textContent = hijri.format(toDate(el.dataset.hijriPlain)); });
+</script>
+</body>
+</html>

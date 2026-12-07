@@ -1,0 +1,4 @@
+tests/out/
+tests/fixtures/generated/
+.DS_Store
+dist/

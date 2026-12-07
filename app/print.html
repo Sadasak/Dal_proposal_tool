@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مبادرة دال - مقترح رعاية</title>
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body class="print-view">
+<!--
+  Clean print view of one export. Opened on its own it shows the bundled sample as an event proposal.
+  Parameters: ?project=<file>&type=event|general&event=<id>&to=<sponsor>&page=<n>&print=1 (see js/dal-print.js).
+-->
+<div id="status" class="print-status" hidden></div>
+<!-- Shown on screen only, never on paper. -->
+<div id="print-bar" class="print-bar" hidden>
+  <span>لحفظ الملف اضغطوا «طباعة»، ثم اختاروا الوجهة «حفظ بتنسيق PDF»، وأوقفوا «الرؤوس والتذييلات»، وفعّلوا «رسومات الخلفية».</span>
+  <button type="button" id="print-button">طباعة</button>
+</div>
+<main id="pages" class="dal-doc"></main>
+<script src="js/dal-format.js"></script>
+<script src="js/dal-model.js"></script>
+<script src="js/dal-photo.js"></script>
+<script src="js/dal-render.js"></script>
+<script src="js/dal-print.js"></script>
+</body>
+</html>

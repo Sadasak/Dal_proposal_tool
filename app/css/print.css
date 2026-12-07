@@ -1,0 +1,46 @@
+/* Print view (print.html): the pages on a grey desk on screen, nothing but the pages on paper. */
+
+html, body { margin: 0; padding: 0; }
+
+@media screen {
+  html, body { background: #8f8f8f; }
+  .print-view .dal-doc { display: flex; flex-direction: column; align-items: center; gap: 6mm; padding: 6mm 0; }
+  .print-view .dal-doc .page { flex: none; box-shadow: 0 1mm 5mm rgba(0, 0, 0, .28); }
+}
+
+.print-status {
+  direction: rtl;
+  font-family: "Alexandria", "Geeza Pro", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: #FFFDF2;
+  color: #00432D;
+}
+.print-status[hidden] { display: none; }
+.print-status.error { border: 2px solid #E7363F; }
+.print-status code { direction: ltr; unicode-bidi: isolate; font-size: 13px; }
+
+.print-bar {
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: #00432D;
+  color: #FFFDF2;
+  font-family: "Alexandria", "Geeza Pro", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.print-bar[hidden] { display: none; }
+.print-bar button { font: inherit; font-weight: 700; padding: 5px 20px; border: 0; border-radius: 8px; background: #FFFDF2; color: #00432D; cursor: pointer; }
+
+@media print {
+  html, body { background: none; }
+  .print-status, .print-bar { display: none !important; }
+}

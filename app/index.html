@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أداة مقترحات دال</title>
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body class="editor">
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/logos/dal-on-light.svg" alt="">
+    <div>
+      <div class="app-name">أداة مقترحات دال</div>
+      <div class="file"><span id="file-name"></span><span id="file-state"></span></div>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn" data-action="open">فتح مشروع</button>
+    <button type="button" class="btn" data-action="save">حفظ</button>
+    <button type="button" class="btn" data-action="save-as">حفظ باسم</button>
+    <button type="button" class="btn" data-action="new-year">نسخة لعام جديد</button>
+    <button type="button" class="btn" data-action="undo" id="undo-button" title="Ctrl+Z أو ⌘+Z">تراجع</button>
+    <button type="button" class="btn" data-action="guide">دليل سريع</button>
+    <button type="button" class="btn primary" data-action="export">تصدير PDF</button>
+  </div>
+</header>
+<nav id="tabs" class="tabs" role="tablist" aria-label="أقسام المقترح"></nav>
+<main class="workspace">
+  <section id="form" class="form-pane" aria-label="محتوى المقترح"></section>
+  <section class="preview-pane" aria-label="المعاينة">
+    <div class="preview-bar">
+      <label for="view-select">نوع المقترح</label>
+      <select id="view-select"></select>
+      <span id="page-label" class="page-label"></span>
+    </div>
+    <div id="preview-area" class="preview-area">
+      <div id="preview-stage" class="preview-stage"><div id="preview-doc" class="preview-doc dal-doc"></div></div>
+    </div>
+    <div id="thumbs" class="thumbs" aria-label="صفحات المقترح"></div>
+  </section>
+</main>
+<input type="file" id="open-input" accept=".json,application/json" hidden>
+<!-- Classic scripts in dependency order: Chrome blocks ES modules on file:// pages. -->
+<script src="sample/sample.dal.js"></script>
+<script src="js/dal-format.js"></script>
+<script src="js/dal-model.js"></script>
+<script src="js/dal-photo.js"></script>
+<script src="js/dal-render.js"></script>
+<script src="js/dal-checks.js"></script>
+<script src="js/dal-store.js"></script>
+<script src="js/dal-import.js"></script>
+<script src="js/dal-ui.js"></script>
+<script src="js/dal-fields.js"></script>
+<script src="js/dal-tabs.js"></script>
+<script src="js/dal-editor.js"></script>
+<script src="js/dal-egg.js"></script>
+</body>
+</html>

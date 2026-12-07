@@ -1,0 +1,256 @@
+{
+  "format": "dal-proposal",
+  "version": 1,
+  "settings": {
+    "initiativeName": "مبادرة دال",
+    "universityName": "جامعة الحسين التقنية",
+    "city": "عمّان",
+    "instagram": "dal_htu",
+    "year": "2026",
+    "deadline": { "start": "2026-12-01", "end": "", "hijri": "" },
+    "showHijri": true
+  },
+  "brand": {
+    "dalLogoOnLight": "",
+    "dalLogoOnDark": "",
+    "htuLogoOnLight": "",
+    "htuLogoOnDark": "",
+    "coverPhoto": { "src": "placeholder:p12.jpg", "crop": { "x": 0.5, "y": 0.58, "zoom": 1 } }
+  },
+  "about": {
+    "headline": "مبادرة دال",
+    "lead": "نقرّب طلاب الجامعة من القرآن الكريم",
+    "description": "مبادرة طلابية في جامعة الحسين التقنية، تقرّب الطلاب من القرآن الكريم وقيمه عبر حلقات الحفظ والتلاوة، والجلسات الحوارية، والمسابقات والأنشطة التفاعلية.",
+    "photo": { "src": "placeholder:p01.jpg", "crop": { "x": 0.5, "y": 0.6, "zoom": 1 } },
+    "numbers": [
+      { "value": "500+", "label": "عضو في مجتمع دال" },
+      { "value": "2,628", "label": "متابع على إنستغرام" },
+      { "value": "3", "label": "فعاليات كبرى" },
+      { "value": "470+", "label": "حضور في فعالياتنا" }
+    ],
+    "asOf": "2026-12",
+    "universityTitle": "جامعة الحسين التقنية",
+    "universityText": "جامعة أردنية أُسّست بمبادرة من مؤسسة ولي العهد، وتجمع بين التعليم التطبيقي والمهارات العملية والابتكار في بيئة جامعية نشطة."
+  },
+  "journey": {
+    "headline": "أثرٌ يمتدّ أبعد من اللقاء"
+  },
+  "programs": {
+    "headline": "كيف نقرّب الطلاب من القرآن",
+    "lead": "برامج على مدار العام، تجمع الحفظ والفهم والتفاعل",
+    "items": [
+      {
+        "name": "حلقات الحفظ والتلاوة",
+        "line": "حلقات يتابع فيها الطلاب حفظهم وتلاوتهم خطوةً بخطوة.",
+        "photo": { "src": "placeholder:p07.jpg", "crop": { "x": 0.5, "y": 0.42, "zoom": 1 } }
+      },
+      {
+        "name": "الجلسات الحوارية",
+        "line": "لقاءات مفتوحة تربط معاني القرآن بحياة الطالب الجامعية.",
+        "photo": { "src": "placeholder:p11.jpg", "crop": { "x": 0.5, "y": 0.5, "zoom": 1 } }
+      },
+      {
+        "name": "المسابقات القرآنية",
+        "line": "مسابقات في الحفظ تُختتم بتكريم الفائزين أمام مجتمع الجامعة.",
+        "photo": { "src": "placeholder:p03.jpg", "crop": { "x": 0.5, "y": 0.4, "zoom": 1 } }
+      },
+      {
+        "name": "الأنشطة التفاعلية",
+        "line": "تحديات وأنشطة جماعية تجعل التعلّم تجربة مشتركة.",
+        "photo": { "src": "placeholder:p06.jpg", "crop": { "x": 0.5, "y": 0.55, "zoom": 1 } }
+      }
+    ]
+  },
+  "why": {
+    "headline": "حضورٌ في قلب المجتمع الطلابي",
+    "photo": { "src": "placeholder:p10.jpg", "crop": { "x": 0.5, "y": 0.5, "zoom": 1 } },
+    "reasons": [
+      { "title": "جمهور شبابي متفاعل", "text": "طلاب جامعة تقنية يحضرون فعالياتنا ويتابعون محتوانا." },
+      { "title": "اسمٌ يقترن بالخير", "text": "يرتبط اسمكم بعمل يخدم القرآن الكريم وأهله في الجامعة." },
+      { "title": "ظهور موثّق", "text": "نوثّق الشراكة بالصور والمنشورات وشهادة شكر رسمية." },
+      { "title": "دعم على قدر استطاعتكم", "text": "تختارون الدور الذي يناسبكم، نقديًا أو عينيًا." }
+    ]
+  },
+  "support": {
+    "headlineGeneral": "كونوا شركاء دال",
+    "headlineEvent": "كونوا شركاء {الفعالية}",
+    "lead": "اختاروا الدور الذي يناسبكم، نقديًا أو عينيًا.",
+    "ways": [
+      {
+        "id": "way-prizes",
+        "name": "راعي الجوائز",
+        "covers": "جوائز الفائزين في مسابقات دال.",
+        "kind": "cash",
+        "amount": null,
+        "perks": ["perk-materials-logo", "perk-posts-mention", "perk-closing-mention", "perk-certificate", "perk-hand-prizes", "perk-thanks-post"],
+        "status": "available"
+      },
+      {
+        "id": "way-honors",
+        "name": "راعي التكريم",
+        "covers": "دروع الفائزين وشهاداتهم وحفلات التكريم.",
+        "kind": "cash",
+        "amount": null,
+        "perks": ["perk-materials-logo", "perk-posts-mention", "perk-closing-mention", "perk-certificate", "perk-screen-logo"],
+        "status": "available"
+      },
+      {
+        "id": "way-food",
+        "name": "راعي المأكولات",
+        "covers": "وجبات خفيفة وتوزيعات في فعالياتنا.",
+        "kind": "inkind",
+        "amount": null,
+        "perks": ["perk-materials-logo", "perk-posts-mention", "perk-closing-mention", "perk-certificate", "perk-hospitality-mention"],
+        "status": "available"
+      },
+      {
+        "id": "way-coffee",
+        "name": "راعي القهوة والمشروبات",
+        "covers": "قهوة ومشروبات ساخنة ومياه للمشاركين.",
+        "kind": "inkind",
+        "amount": null,
+        "perks": ["perk-materials-logo", "perk-posts-mention", "perk-closing-mention", "perk-certificate", "perk-hospitality-corner"],
+        "status": "available"
+      }
+    ]
+  },
+  "perks": [
+    { "id": "perk-materials-logo", "text": "شعاركم على مواد الفعالية" },
+    { "id": "perk-posts-mention", "text": "ذكركم في منشورات دال" },
+    { "id": "perk-closing-mention", "text": "الإشارة إليكم في حفل الختام" },
+    { "id": "perk-certificate", "text": "شهادة شكر رسمية" },
+    { "id": "perk-hand-prizes", "text": "تسليم الجوائز للفائزين في الحفل" },
+    { "id": "perk-thanks-post", "text": "منشور شكر خاص على إنستغرام" },
+    { "id": "perk-screen-logo", "text": "شعاركم على شاشة حفل الختام" },
+    { "id": "perk-hospitality-mention", "text": "ذكركم في ركن الضيافة" },
+    { "id": "perk-hospitality-corner", "text": "ركن ضيافة يحمل هويتكم" }
+  ],
+  "contact": {
+    "headline": "لنصنع الأثر معًا",
+    "leadGeneral": "يسعدنا أن تكونوا شركاء دال، وداعمين لمسيرة الحفظ والأثر.",
+    "leadEvent": "يسعدنا أن تكونوا شركاء في {الفعالية}، وداعمين لمسيرة الحفظ والأثر.",
+    "steps": [
+      { "title": "تواصلوا معنا", "text": "بالبريد الإلكتروني أو على إنستغرام." },
+      { "title": "اختاروا دوركم", "text": "نقديًا أو عينيًا، كاملًا أو بمساهمة جزئية." },
+      { "title": "نوثّق الشراكة", "text": "نؤكّد التفاصيل ونجهّز ظهوركم في الفعالية." }
+    ],
+    "contacts": [
+      { "label": "البريد الإلكتروني", "value": "name@example.com", "kind": "email" },
+      { "label": "إنستغرام", "value": "dal_htu", "kind": "instagram" },
+      { "label": "منسّق الرعاية", "value": "اسم المنسّق", "kind": "text" }
+    ]
+  },
+  "events": [
+    {
+      "id": "evt-zad-alqulub",
+      "status": "upcoming",
+      "name": "زاد القلوب",
+      "date": { "start": "2026-12-09", "end": "2026-12-17", "hijri": "" },
+      "tagline": "مسابقة لحفظ القرآن الكريم وأسبوعٌ من الفعاليات الجامعية",
+      "lead": "أسبوعٌ من القرآن والتفاعل",
+      "description": "مسابقة قرآنية تبدأ باختبارات الحفظ، وترافقها فعاليات دال وجلساتها وتحدياتها، وتُختتم بتكريم الفائزين أمام مجتمع الجامعة.",
+      "place": "جامعة الحسين التقنية، عمّان",
+      "audience": "طلاب الجامعة ومحبّو الحفظ",
+      "expectedAttendance": "200+",
+      "phases": [
+        { "label": "اختبارات الحفظ", "date": { "start": "2026-12-09", "end": "2026-12-10", "hijri": "" } },
+        { "label": "أسبوع دال", "date": { "start": "2026-12-13", "end": "2026-12-17", "hijri": "" } }
+      ],
+      "programme": [
+        { "date": { "start": "2026-12-09", "end": "2026-12-10", "hijri": "" }, "title": "اختبارات الحفظ", "note": "" },
+        { "date": { "start": "2026-12-13", "end": "", "hijri": "" }, "title": "انطلاق الفعاليات", "note": "" },
+        { "date": { "start": "2026-12-14", "end": "2026-12-15", "hijri": "" }, "title": "جلسات وتحديات", "note": "" },
+        { "date": { "start": "2026-12-16", "end": "", "hijri": "" }, "title": "أنشطة تفاعلية", "note": "" },
+        { "date": { "start": "2026-12-17", "end": "", "hijri": "" }, "title": "حفل الختام", "note": "" }
+      ],
+      "highlights": [
+        { "title": "لحظة الختام", "text": "حفل تكريم رسمي للفائزين بالمراكز الأولى، بحضور الطلاب وممثلي الجامعة." }
+      ],
+      "photo": { "src": "placeholder:p02.jpg", "crop": { "x": 0.5, "y": 0.33, "zoom": 1 } },
+      "roles": [
+        {
+          "id": "role-prizes",
+          "name": "راعي الجوائز",
+          "covers": "جوائز المراكز الأولى في المسابقة.",
+          "kind": "cash",
+          "amount": 1000,
+          "perks": ["perk-materials-logo", "perk-posts-mention", "perk-closing-mention", "perk-certificate", "perk-hand-prizes", "perk-thanks-post"],
+          "status": "available"
+        },
+        {
+          "id": "role-honors",
+          "name": "راعي التكريم",
+          "covers": "دروع الفائزين وشهاداتهم وحفل التكريم.",
+          "kind": "cash",
+          "amount": 500,
+          "perks": ["perk-materials-logo", "perk-posts-mention", "perk-closing-mention", "perk-certificate", "perk-screen-logo"],
+          "status": "available"
+        },
+        {
+          "id": "role-food",
+          "name": "راعي المأكولات",
+          "covers": "وجبات خفيفة وتوزيعات خلال أسبوع دال.",
+          "kind": "inkind",
+          "amount": null,
+          "perks": ["perk-materials-logo", "perk-posts-mention", "perk-closing-mention", "perk-certificate", "perk-hospitality-mention"],
+          "status": "taken"
+        },
+        {
+          "id": "role-coffee",
+          "name": "راعي القهوة والمشروبات",
+          "covers": "قهوة ومشروبات ساخنة ومياه للمشاركين.",
+          "kind": "inkind",
+          "amount": null,
+          "perks": ["perk-materials-logo", "perk-posts-mention", "perk-closing-mention", "perk-certificate", "perk-hospitality-corner"],
+          "status": "available"
+        }
+      ],
+      "budget": [
+        { "item": "جوائز المراكز الأولى", "amount": 1000 },
+        { "item": "الدروع والشهادات", "amount": 300 },
+        { "item": "حفل التكريم", "amount": 200 }
+      ],
+      "after": { "attendance": "", "result": "", "photo": null, "sponsors": [], "showInJourney": false }
+    },
+    {
+      "id": "evt-qad-aflaha",
+      "status": "done",
+      "name": "قد أفلح من زكّاها",
+      "date": { "start": "2025-12-04", "end": "", "hijri": "" },
+      "after": {
+        "attendance": "120+",
+        "result": "لقاء عن تزكية النفس، كُرّم في ختامه الفائزون في مسابقته.",
+        "photo": { "src": "placeholder:p13.jpg", "crop": { "x": 0.5, "y": 0.45, "zoom": 1 } },
+        "sponsors": [],
+        "showInJourney": true
+      }
+    },
+    {
+      "id": "evt-bawsalat-altalib",
+      "status": "done",
+      "name": "بوصلة الطالب",
+      "date": { "start": "2026-05-14", "end": "", "hijri": "" },
+      "after": {
+        "attendance": "200+",
+        "result": "جلسات حوارية في فهم الذات، ومسابقة خُتمت بإعلان الفائزين.",
+        "photo": { "src": "placeholder:p08.jpg", "crop": { "x": 0.5, "y": 0.58, "zoom": 1 } },
+        "sponsors": [{ "name": "اسم الجهة الداعمة", "logo": "", "public": true }],
+        "showInJourney": true
+      }
+    },
+    {
+      "id": "evt-mihrab-alfatiha",
+      "status": "done",
+      "name": "محراب الفاتحة",
+      "date": { "start": "2026-08-19", "end": "", "hijri": "" },
+      "after": {
+        "attendance": "150+",
+        "result": "لقاء حول سورة الفاتحة، تبعته أنشطة تفاعلية في مجموعات.",
+        "photo": { "src": "placeholder:p05.jpg", "crop": { "x": 0.5, "y": 0.5, "zoom": 1 } },
+        "sponsors": [],
+        "showInJourney": true
+      }
+    }
+  ],
+  "export": { "type": "event", "eventId": "evt-zad-alqulub", "preparedFor": "اسم الجهة الراعية" }
+}

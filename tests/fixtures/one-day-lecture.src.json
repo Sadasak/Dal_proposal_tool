@@ -1,0 +1,159 @@
+{
+  "format": "dal-proposal",
+  "version": 1,
+  "settings": {
+    "initiativeName": "مبادرة دال",
+    "universityName": "جامعة الحسين التقنية",
+    "city": "عمّان",
+    "instagram": "dal_htu",
+    "year": "2027",
+    "deadline": { "start": "2027-02-04", "end": "", "hijri": "" },
+    "showHijri": true
+  },
+  "brand": {
+    "dalLogoOnLight": "",
+    "dalLogoOnDark": "",
+    "htuLogoOnLight": "",
+    "htuLogoOnDark": "",
+    "coverPhoto": { "src": "placeholder:p12.jpg", "crop": { "x": 0.5, "y": 0.58, "zoom": 1 } }
+  },
+  "about": {
+    "headline": "مبادرة دال",
+    "lead": "نقرّب طلاب الجامعة من القرآن الكريم",
+    "description": "مبادرة طلابية في جامعة الحسين التقنية، تقرّب الطلاب من القرآن الكريم وقيمه عبر حلقات الحفظ والتلاوة، والجلسات الحوارية، والمسابقات والأنشطة التفاعلية.",
+    "photo": { "src": "placeholder:p01.jpg", "crop": { "x": 0.5, "y": 0.6, "zoom": 1 } },
+    "numbers": [
+      { "value": "500+", "label": "عضو في مجتمع دال" },
+      { "value": "2,628", "label": "متابع على إنستغرام" },
+      { "value": "470+", "label": "حضور في فعالياتنا" }
+    ],
+    "asOf": "2027-01",
+    "universityTitle": "جامعة الحسين التقنية",
+    "universityText": "جامعة أردنية أُسّست بمبادرة من مؤسسة ولي العهد، وتجمع بين التعليم التطبيقي والمهارات العملية والابتكار في بيئة جامعية نشطة."
+  },
+  "journey": {
+    "headline": "أثرٌ يمتدّ أبعد من اللقاء"
+  },
+  "programs": {
+    "headline": "كيف نقرّب الطلاب من القرآن",
+    "lead": "برامج على مدار العام، تجمع الحفظ والفهم والتفاعل",
+    "items": [
+      {
+        "name": "حلقات الحفظ والتلاوة",
+        "line": "حلقات يتابع فيها الطلاب حفظهم وتلاوتهم خطوةً بخطوة.",
+        "photo": { "src": "placeholder:p07.jpg", "crop": { "x": 0.5, "y": 0.42, "zoom": 1 } }
+      },
+      {
+        "name": "الجلسات الحوارية",
+        "line": "لقاءات مفتوحة تربط معاني القرآن بحياة الطالب الجامعية.",
+        "photo": { "src": "placeholder:p11.jpg", "crop": { "x": 0.5, "y": 0.5, "zoom": 1 } }
+      },
+      {
+        "name": "المسابقات القرآنية",
+        "line": "مسابقات في الحفظ تُختتم بتكريم الفائزين أمام مجتمع الجامعة.",
+        "photo": { "src": "placeholder:p03.jpg", "crop": { "x": 0.5, "y": 0.4, "zoom": 1 } }
+      }
+    ]
+  },
+  "why": {
+    "headline": "حضورٌ في قلب المجتمع الطلابي",
+    "photo": { "src": "placeholder:p10.jpg", "crop": { "x": 0.5, "y": 0.5, "zoom": 1 } },
+    "reasons": [
+      { "title": "جمهور شبابي متفاعل", "text": "طلاب جامعة تقنية يحضرون فعالياتنا ويتابعون محتوانا." },
+      { "title": "اسمٌ يقترن بالخير", "text": "يرتبط اسمكم بعمل يخدم القرآن الكريم وأهله في الجامعة." },
+      { "title": "ظهور موثّق", "text": "نوثّق الشراكة بالصور والمنشورات وشهادة شكر رسمية." }
+    ]
+  },
+  "support": {
+    "headlineGeneral": "كونوا شركاء دال",
+    "headlineEvent": "كونوا شركاء {الفعالية}",
+    "lead": "اختاروا الدور الذي يناسبكم، نقديًا أو عينيًا.",
+    "ways": [
+      {
+        "id": "way-events",
+        "name": "راعي الفعاليات",
+        "covers": "تجهيز القاعات وجوائز المسابقات في فعاليات دال.",
+        "kind": "cash",
+        "amount": null,
+        "perks": ["perk-materials-logo", "perk-posts-mention", "perk-certificate"],
+        "status": "available"
+      },
+      {
+        "id": "way-hospitality",
+        "name": "راعي الضيافة",
+        "covers": "وجبات خفيفة ومشروبات للمشاركين.",
+        "kind": "inkind",
+        "amount": null,
+        "perks": ["perk-materials-logo", "perk-posts-mention", "perk-certificate", "perk-hospitality-corner"],
+        "status": "available"
+      }
+    ]
+  },
+  "perks": [
+    { "id": "perk-materials-logo", "text": "شعاركم على مواد الفعالية" },
+    { "id": "perk-posts-mention", "text": "ذكركم في منشورات دال" },
+    { "id": "perk-certificate", "text": "شهادة شكر رسمية" },
+    { "id": "perk-hospitality-corner", "text": "ركن ضيافة يحمل هويتكم" }
+  ],
+  "contact": {
+    "headline": "لنصنع الأثر معًا",
+    "leadGeneral": "يسعدنا أن تكونوا شركاء دال، وداعمين لمسيرة الحفظ والأثر.",
+    "leadEvent": "يسعدنا أن تكونوا شركاء في {الفعالية}، وداعمين لمسيرة الحفظ والأثر.",
+    "steps": [
+      { "title": "تواصلوا معنا", "text": "بالبريد الإلكتروني أو على إنستغرام." },
+      { "title": "اختاروا دوركم", "text": "نقديًا أو عينيًا، كاملًا أو بمساهمة جزئية." },
+      { "title": "نوثّق الشراكة", "text": "نؤكّد التفاصيل ونجهّز ظهوركم في الفعالية." }
+    ],
+    "contacts": [
+      { "label": "البريد الإلكتروني", "value": "name@example.com", "kind": "email" },
+      { "label": "إنستغرام", "value": "dal_htu", "kind": "instagram" }
+    ]
+  },
+  "events": [
+    {
+      "id": "evt-lecture",
+      "status": "upcoming",
+      "name": "محاضرة أثر القرآن",
+      "date": { "start": "2027-02-18", "end": "", "hijri": "" },
+      "tagline": "محاضرة مفتوحة عن أثر القرآن في حياة الطالب الجامعي",
+      "lead": "",
+      "description": "محاضرة ليوم واحد يقدّمها ضيف متخصص، تتبعها جلسة أسئلة مفتوحة مع الطلاب.",
+      "place": "مدرّج جامعة الحسين التقنية",
+      "audience": "طلاب الجامعة",
+      "expectedAttendance": "150+",
+      "phases": [],
+      "programme": [
+        { "date": { "start": "2027-02-18", "end": "", "hijri": "" }, "title": "المحاضرة وجلسة الأسئلة", "note": "" }
+      ],
+      "highlights": [],
+      "photo": { "src": "placeholder:p02.jpg", "crop": { "x": 0.5, "y": 0.33, "zoom": 1 } },
+      "roles": [
+        {
+          "id": "role-lecture",
+          "name": "راعي المحاضرة",
+          "covers": "تجهيز القاعة والضيافة وهدية الضيف.",
+          "kind": "cash",
+          "amount": 300,
+          "perks": ["perk-materials-logo", "perk-posts-mention", "perk-certificate"],
+          "status": "available"
+        }
+      ],
+      "budget": [],
+      "after": { "attendance": "", "result": "", "photo": null, "sponsors": [], "showInJourney": false }
+    },
+    {
+      "id": "evt-opening",
+      "status": "done",
+      "name": "ملتقى البدايات",
+      "date": { "start": "2026-10-15", "end": "", "hijri": "" },
+      "after": {
+        "attendance": "90+",
+        "result": "لقاء تعريفي بالمبادرة وبرامجها مع بداية العام الجامعي.",
+        "photo": { "src": "placeholder:p05.jpg", "crop": { "x": 0.5, "y": 0.5, "zoom": 1 } },
+        "sponsors": [],
+        "showInJourney": true
+      }
+    }
+  ],
+  "export": { "type": "event", "eventId": "evt-lecture", "preparedFor": "" }
+}

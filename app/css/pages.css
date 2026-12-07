@@ -1,0 +1,339 @@
+/*
+ * Page templates of the Dal sponsorship proposal (A4 portrait, RTL).
+ * Taken from design/reference_mockup.html. Every rule is scoped under .dal-doc so the
+ * same pages can be shown inside the editor preview and in the print view.
+ * Sizes are in mm: one .page is exactly 210mm x 297mm.
+ */
+
+@font-face { font-family: "Thmanyah"; src: url("../fonts/thmanyahseriftext-Black.otf") format("opentype"); font-weight: 900; font-display: block; }
+@font-face { font-family: "Alexandria"; src: url("../fonts/Alexandria-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Alexandria"; src: url("../fonts/Alexandria-Medium.ttf") format("truetype"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Alexandria"; src: url("../fonts/Alexandria-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Alexandria"; src: url("../fonts/Alexandria-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+
+@page { size: A4; margin: 0; }
+
+.dal-doc {
+  --forest: #00432D; --sea: #03875A; --coffee: #68523B; --floral: #FFFDF2;
+  --sea-10: color-mix(in srgb, #03875A 9%, #FFFDF2);
+  --line: rgba(0, 67, 45, .16);
+  --coffee-light: color-mix(in srgb, #68523B 35%, #FFFDF2);
+  --sea-light: color-mix(in srgb, #03875A 55%, #FFFDF2);
+  --sea-pale: color-mix(in srgb, #03875A 35%, #FFFDF2);
+  --forest-card: color-mix(in srgb, #00432D 86%, #FFFDF2);
+  /* Neither brand font has U+FDFA or U+06DD, so system Arabic fonts follow as fallbacks. */
+  --font-text: "Alexandria", "Geeza Pro", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  --font-head: "Thmanyah", "Alexandria", "Geeza Pro", "Segoe UI", "Tahoma", "Arial", serif;
+  direction: rtl;
+  font-family: var(--font-text);
+  color: var(--forest);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.dal-doc, .dal-doc * { box-sizing: border-box; margin: 0; padding: 0; }
+.dal-doc bdi { unicode-bidi: isolate; }
+.dal-doc a { color: inherit; text-decoration: none; }
+.dal-doc h4 { font-family: var(--font-head); font-weight: 900; }
+.dal-doc .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--floral); break-after: page; }
+.dal-doc .page.dark { background: var(--forest); color: var(--floral); }
+.dal-doc .pattern { position: absolute; inset: 0; background: url("../assets/tiles/tile-light.png") 0 0 / 64mm auto repeat; pointer-events: none; }
+.dal-doc .dark .pattern { background-image: url("../assets/tiles/tile-dark.png"); }
+.dal-doc .ph { position: relative; overflow: hidden; }
+.dal-doc .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dal-doc .eyebrow { font-weight: 600; font-size: 4.1mm; color: var(--coffee); }
+.dal-doc .dark .eyebrow { color: var(--coffee-light); }
+.dal-doc .foot { position: absolute; bottom: 10mm; right: 16mm; left: 16mm; display: flex; justify-content: space-between; font-size: 3.1mm; color: var(--coffee); border-top: .25mm solid var(--line); padding-top: 2.8mm; z-index: 2; }
+.dal-doc .foot .no { font-weight: 700; color: var(--sea); }
+.dal-doc .dark .foot { color: rgba(255,253,242,.62); border-top-color: rgba(255,253,242,.16); }
+.dal-doc .dark .foot .no { color: var(--sea-light); }
+
+/* ---------- 1 COVER (dark) ---------- */
+.dal-doc .logos { position: absolute; top: 14mm; right: 16mm; left: 16mm; display: flex; justify-content: space-between; align-items: center; z-index: 3; }
+.dal-doc .logos .dal { width: 23mm; height: 23mm; object-fit: contain; }
+.dal-doc .logos .htu { height: 15mm; max-width: 60mm; object-fit: contain; }
+.dal-doc .cover h1 { font-family: var(--font-head); font-weight: 900; font-size: 25mm; line-height: 1.12; margin-top: 2mm; }
+.dal-doc .cover h1.len-m { font-size: 20mm; }
+.dal-doc .cover h1.len-l { font-size: 16.5mm; line-height: 1.18; }
+.dal-doc .tagline { font-weight: 500; font-size: 4.9mm; line-height: 1.65; margin-top: 2.5mm; max-width: 160mm; }
+.dal-doc .dates { display: flex; gap: 3mm; margin-top: 6.5mm; flex-wrap: wrap; }
+.dal-doc .pill { display: flex; align-items: center; gap: 2.4mm; border-radius: 10mm; padding: 2.1mm 4.6mm; font-size: 3.6mm; font-weight: 500; background: var(--sea); color: var(--floral); }
+.dal-doc .pill b { font-weight: 700; }
+.dal-doc .hijri { margin-top: 3mm; font-size: 3.2mm; color: var(--coffee-light); }
+.dal-doc .cover .hero { position: absolute; top: 0; left: 0; right: 0; height: 192mm; z-index: 0; }
+.dal-doc .cover .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,67,45,.70) 0%, rgba(0,67,45,.12) 26%, rgba(0,67,45,.18) 58%, rgba(0,67,45,1) 99%); }
+/*
+ * The cover pattern starts where the photo has faded to Deep Forest and fades in under a gradient.
+ * Never use mask-image here: Chrome writes it into the PDF as a soft mask that Apple's PDF engine
+ * (iPhone, Mac Preview) draws wrongly, so most of the cover photo disappears behind the pattern.
+ */
+.dal-doc .cover .pattern { z-index: 1; top: 186mm; }
+.dal-doc .cover .pattern::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26mm; background: linear-gradient(to bottom, var(--forest), rgba(0,67,45,0)); }
+.dal-doc .cover.no-photo .pattern { top: 0; }
+.dal-doc .cover.no-photo .pattern::after { display: none; }
+.dal-doc .cover .head { position: absolute; top: 167mm; right: 16mm; left: 16mm; z-index: 2; }
+.dal-doc .prepared { position: absolute; bottom: 26mm; right: 16mm; left: 16mm; display: flex; gap: 3mm; align-items: baseline; font-size: 3.8mm; font-weight: 500; z-index: 2; }
+.dal-doc .prepared .name { border-bottom: .3mm dashed var(--coffee-light); min-width: 62mm; color: var(--coffee-light); padding-bottom: .8mm; font-weight: 400; }
+.dal-doc .cover .foot { bottom: 11mm; }
+
+/* ---------- inner pages ---------- */
+.dal-doc .page-head { position: absolute; top: 12mm; right: 16mm; left: 16mm; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+.dal-doc .page-head .dal { width: 12mm; height: 12mm; object-fit: contain; }
+.dal-doc .page-head .htu { height: 8.5mm; max-width: 40mm; object-fit: contain; }
+.dal-doc .inner .content { position: absolute; top: 31mm; right: 16mm; left: 16mm; bottom: 23mm; display: flex; flex-direction: column; z-index: 1; }
+.dal-doc .inner h2 { font-family: var(--font-head); font-weight: 900; font-size: 14.5mm; line-height: 1.15; margin-top: 2.5mm; }
+.dal-doc .inner .lead { font-size: 5mm; font-weight: 600; color: var(--sea); margin-top: 2.6mm; line-height: 1.6; }
+.dal-doc .inner .desc { font-size: 3.9mm; line-height: 1.95; margin-top: 3.5mm; max-width: 168mm; text-wrap: pretty; }
+.dal-doc .inner .photo { flex: 1 1 auto; min-height: 62mm; max-height: 118mm; margin-top: 5mm; border-radius: 4mm; overflow: hidden; }
+
+/* 2 about */
+.dal-doc .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; margin-top: 6mm; }
+.dal-doc .stats.n3 { grid-template-columns: repeat(3, 1fr); }
+.dal-doc .stat { background: var(--sea-10); border-radius: 3mm; padding: 3.4mm 4.2mm; min-height: 25mm; display: flex; flex-direction: column; justify-content: center; }
+.dal-doc .stat .num { font-family: var(--font-head); font-weight: 900; font-size: 10mm; line-height: 1.05; }
+.dal-doc .stat .k { font-size: 3.05mm; font-weight: 600; color: var(--coffee); margin-top: 1.2mm; line-height: 1.45; }
+.dal-doc .stat.big { background: var(--forest); color: var(--floral); }
+.dal-doc .stat.big .k { color: var(--coffee-light); }
+.dal-doc .asof { font-size: 2.9mm; color: var(--coffee); margin-top: 2.2mm; }
+.dal-doc .uni { display: flex; align-items: stretch; gap: 5mm; margin-top: 6mm; padding: 5mm 6mm; border: .35mm solid var(--line); border-radius: 4mm; background: rgba(255,253,242,.75); }
+.dal-doc .uni .acc { width: 1.2mm; flex: none; border-radius: 1mm; background: #E7363F; }
+.dal-doc .uni .t { font-family: var(--font-head); font-weight: 900; font-size: 5.6mm; }
+.dal-doc .uni .d { font-size: 3.55mm; line-height: 1.85; margin-top: 1mm; text-wrap: pretty; }
+
+/* 3 journey: rows are at most 67mm tall, so the photo cell stays landscape with 1-2 events */
+.dal-doc .journey { list-style: none; margin-top: 7mm; position: relative; display: flex; flex-direction: column; gap: 6mm; flex: 0 1 auto; min-height: 0; }
+.dal-doc .journey::before { content: ""; position: absolute; right: 2.25mm; top: 4mm; bottom: 4mm; width: .5mm; background: var(--sea); opacity: .4; }
+.dal-doc .journey li { display: grid; grid-template-columns: 5mm 1fr 92mm; column-gap: 6mm; flex: 1 1 67mm; max-height: 67mm; min-height: 0; }
+.dal-doc .journey .node { width: 5mm; height: 5mm; border-radius: 50%; background: var(--sea); box-shadow: 0 0 0 1.4mm var(--floral); align-self: center; position: relative; z-index: 1; }
+.dal-doc .journey .txt { align-self: center; min-width: 0; }
+.dal-doc .journey .when { font-weight: 700; font-size: 3.6mm; color: var(--sea); }
+.dal-doc .journey .when .hj { display: block; font-weight: 400; font-size: 3mm; color: var(--coffee); margin-top: .6mm; }
+.dal-doc .journey h4 { font-size: 7.2mm; line-height: 1.25; margin-top: 2mm; }
+.dal-doc .journey p { font-size: 3.7mm; line-height: 1.8; margin-top: 1.6mm; text-wrap: pretty; }
+.dal-doc .journey .meta { margin-top: 3mm; display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.5mm 4mm; font-size: 3.2mm; color: var(--coffee); }
+.dal-doc .journey .meta .num { font-family: var(--font-head); font-weight: 900; font-size: 6.2mm; color: var(--forest); margin-inline-end: 1.2mm; }
+.dal-doc .journey .meta .by b { color: var(--forest); font-weight: 600; }
+.dal-doc .journey .ph { border-radius: 3.5mm; overflow: hidden; height: 100%; min-height: 0; }
+.dal-doc .journey.n4 h4 { font-size: 6.2mm; margin-top: 1.2mm; }
+.dal-doc .journey.n4 p { font-size: 3.5mm; line-height: 1.7; margin-top: 1mm; }
+.dal-doc .journey.n4 .meta { margin-top: 1.6mm; }
+.dal-doc .journey.n4 .meta .num { font-size: 5.4mm; }
+
+/* 4 programs */
+.dal-doc .programs { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 5mm; margin-top: 7mm; align-content: start; }
+.dal-doc .prog .ph { aspect-ratio: 5 / 4; border-radius: 3.5mm; overflow: hidden; }
+.dal-doc .prog h4 { font-size: 6.4mm; margin-top: 3.6mm; line-height: 1.3; }
+.dal-doc .prog p { font-size: 3.6mm; line-height: 1.8; margin-top: 1.2mm; text-wrap: pretty; }
+.dal-doc .programs.cols3 { grid-template-columns: repeat(3, 1fr); gap: 6mm 4.5mm; }
+.dal-doc .programs.cols3 .prog h4 { font-size: 5.4mm; margin-top: 3mm; }
+.dal-doc .programs.cols3 .prog p { font-size: 3.4mm; line-height: 1.75; }
+
+/* 5 event */
+.dal-doc .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; margin-top: 6mm; }
+.dal-doc .facts.n2 { grid-template-columns: repeat(2, 1fr); }
+.dal-doc .facts.n1 { grid-template-columns: 1fr; }
+.dal-doc .fact { background: var(--sea-10); border-radius: 3mm; padding: 3.2mm 4.4mm; min-height: 25mm; display: flex; flex-direction: column; justify-content: center; }
+.dal-doc .fact .k { font-size: 3.05mm; color: var(--coffee); font-weight: 600; }
+.dal-doc .fact .v { font-size: 3.9mm; font-weight: 600; margin-top: .8mm; line-height: 1.5; text-wrap: balance; }
+.dal-doc .fact.big { background: var(--forest); color: var(--floral); }
+.dal-doc .fact.big .num { font-family: var(--font-head); font-size: 12mm; line-height: 1.05; }
+.dal-doc .fact.big .k { color: var(--coffee-light); }
+.dal-doc h3.sec { font-family: var(--font-head); font-weight: 900; font-size: 6.6mm; margin-top: 7mm; }
+.dal-doc .timeline { list-style: none; display: flex; margin-top: 5.5mm; position: relative; --n: 5; }
+.dal-doc .timeline::before { content: ""; position: absolute; top: 4.4mm; right: calc(50% / var(--n)); left: calc(50% / var(--n)); height: .5mm; background: var(--sea); opacity: .45; }
+.dal-doc .timeline li { flex: 1; text-align: center; position: relative; padding: 0 1mm; min-width: 0; }
+.dal-doc .timeline .dot { width: 9mm; height: 9mm; border-radius: 50%; background: var(--sea); color: var(--floral); display: flex; align-items: center; justify-content: center; margin: 0 auto; font-weight: 700; font-size: 3.6mm; position: relative; z-index: 1; box-shadow: 0 0 0 1.6mm var(--floral); }
+.dal-doc .timeline .d { font-weight: 700; font-size: 3.7mm; margin-top: 3.2mm; }
+.dal-doc .timeline .t { font-size: 3.35mm; margin-top: .8mm; color: var(--coffee); }
+.dal-doc .timeline .nt { font-size: 2.9mm; margin-top: .5mm; color: var(--coffee); opacity: .85; }
+.dal-doc .timeline + .timeline { margin-top: 4.5mm; }
+.dal-doc .datecard { margin-top: 4.5mm; background: var(--sea-10); border-radius: 4mm; padding: 4.6mm 6mm; display: flex; align-items: baseline; flex-wrap: wrap; gap: 1.5mm 5mm; }
+.dal-doc .datecard .d { font-family: var(--font-head); font-weight: 900; font-size: 7mm; line-height: 1.2; }
+.dal-doc .datecard .t { font-size: 4mm; font-weight: 600; }
+.dal-doc .datecard .nt { font-size: 3.4mm; color: var(--coffee); flex-basis: 100%; }
+.dal-doc .datecard .hj { font-size: 3.2mm; color: var(--coffee); }
+.dal-doc .highlights { display: flex; gap: 3.5mm; margin-top: 7.5mm; }
+.dal-doc .highlight { flex: 1; background: var(--forest); color: var(--floral); border-radius: 4mm; padding: 5mm 6mm; display: flex; gap: 6mm; align-items: center; }
+.dal-doc .highlight .hk { font-family: var(--font-head); font-weight: 900; font-size: 6.2mm; white-space: nowrap; }
+.dal-doc .highlight .hv { font-size: 3.8mm; line-height: 1.85; }
+.dal-doc .highlights.multi { flex-direction: column; gap: 2.5mm; margin-top: 6mm; }
+.dal-doc .highlights.multi .highlight { flex: none; padding: 3.4mm 6mm; }
+.dal-doc .highlights.multi .highlight .hk { font-size: 5.4mm; }
+.dal-doc .highlights.multi .highlight .hv { font-size: 3.6mm; line-height: 1.7; }
+
+/* 6 why */
+.dal-doc .why .photo { min-height: 60mm; max-height: 86mm; margin-top: 6mm; }
+.dal-doc .reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; margin-top: 6mm; }
+.dal-doc .reasons.n3 { grid-template-columns: repeat(3, 1fr); }
+.dal-doc .reason { background: var(--sea-10); border-radius: 3.5mm; padding: 5mm 5.5mm; }
+.dal-doc .reason .n { font-family: var(--font-head); font-weight: 900; font-size: 7mm; color: var(--sea); line-height: 1; }
+.dal-doc .reason h4 { font-size: 5.6mm; margin-top: 2.4mm; line-height: 1.3; }
+.dal-doc .reason p { font-size: 3.55mm; line-height: 1.8; margin-top: 1.2mm; text-wrap: pretty; }
+.dal-doc .sponsors { margin-top: 7mm; }
+.dal-doc .sponsors .st { font-weight: 700; font-size: 3.8mm; color: var(--coffee); display: flex; align-items: center; gap: 3mm; }
+.dal-doc .sponsors .st::after { content: ""; flex: 1; height: .25mm; background: var(--line); }
+.dal-doc .logo-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; margin-top: 4mm; }
+.dal-doc .logo-cell { height: 17mm; border: .35mm solid var(--line); border-radius: 3mm; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1.6mm 2.4mm; font-size: 3.2mm; font-weight: 600; line-height: 1.35; color: var(--coffee); background: rgba(255,253,242,.8); overflow: hidden; }
+.dal-doc .logo-cell img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+
+/* 7 support */
+.dal-doc .need { display: grid; grid-template-columns: 62mm 1fr; gap: 4.5mm; margin-top: 7mm; }
+.dal-doc .need.solo { grid-template-columns: 1fr; }
+.dal-doc .total { background: var(--forest); color: var(--floral); border-radius: 4mm; padding: 5mm 6mm; display: flex; flex-direction: column; justify-content: center; }
+.dal-doc .total .num { font-family: var(--font-head); font-weight: 900; font-size: 13mm; line-height: 1.05; display: flex; align-items: baseline; gap: 2mm; }
+.dal-doc .total .num small { font-family: var(--font-text); font-weight: 600; font-size: 4.2mm; }
+.dal-doc .total .k { font-size: 3.2mm; font-weight: 600; color: var(--coffee-light); margin-top: 1.8mm; }
+.dal-doc .need.solo .total { flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 5mm; padding: 4.6mm 6mm; }
+.dal-doc .need.solo .total .k { margin-top: 0; font-size: 3.6mm; }
+.dal-doc .split { background: var(--sea-10); border-radius: 4mm; padding: 4.6mm 5.5mm; display: flex; flex-direction: column; justify-content: center; }
+.dal-doc .split .k { font-size: 3.2mm; font-weight: 600; color: var(--coffee); }
+.dal-doc .bar { display: flex; height: 3.6mm; border-radius: 2mm; overflow: hidden; margin-top: 2.6mm; gap: .7mm; }
+.dal-doc .bar span { display: block; }
+.dal-doc .legend { list-style: none; display: flex; flex-direction: column; gap: 1.4mm; margin-top: 3mm; font-size: 3.3mm; }
+.dal-doc .legend.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4mm 7mm; }
+.dal-doc .legend li { display: flex; align-items: center; gap: 2.2mm; min-width: 0; }
+.dal-doc .legend i { width: 2.8mm; height: 2.8mm; border-radius: .8mm; flex: none; }
+.dal-doc .legend b { margin-inline-start: auto; font-weight: 700; }
+.dal-doc .c1 { background: var(--forest); } .dal-doc .c2 { background: var(--sea); } .dal-doc .c3 { background: var(--coffee-light); }
+.dal-doc .c4 { background: var(--coffee); } .dal-doc .c5 { background: var(--sea-light); }
+.dal-doc .c6 { background: color-mix(in srgb, #00432D 55%, #FFFDF2); }
+.dal-doc .c7 { background: var(--sea-pale); }
+.dal-doc .c8 { background: color-mix(in srgb, #68523B 65%, #FFFDF2); }
+.dal-doc .common { margin-top: 6.5mm; display: flex; flex-wrap: wrap; gap: 2.2mm; align-items: center; }
+.dal-doc .common .k { font-weight: 700; font-size: 3.6mm; margin-inline-end: 1mm; }
+.dal-doc .chip { font-size: 3.2mm; padding: 1.5mm 3.4mm; border-radius: 10mm; border: .3mm solid var(--sea); background: rgba(255,253,242,.85); }
+.dal-doc .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; margin-top: 6.5mm; }
+.dal-doc .roles.n1 { grid-template-columns: 1fr; }
+.dal-doc .roles.n3 .role:last-child { grid-column: 1 / -1; }
+.dal-doc .role { border: .35mm solid var(--line); border-radius: 4mm; padding: 5.4mm 6mm; background: rgba(255,253,242,.9); display: flex; flex-direction: column; min-width: 0; }
+.dal-doc .role .top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+.dal-doc .role h4 { font-size: 6.4mm; line-height: 1.3; }
+.dal-doc .role .amt { font-family: var(--font-head); font-weight: 900; font-size: 6.2mm; color: var(--sea); white-space: nowrap; }
+.dal-doc .role .amt small { font-family: var(--font-text); font-weight: 600; font-size: 3.2mm; margin-inline-start: 1mm; }
+/* 2mm clears the dots and tails Thmanyah draws below the title line (e.g. the ي of «راعي»); .6mm let them touch the type line */
+.dal-doc .role .type { font-size: 3mm; font-weight: 600; color: var(--coffee); margin-top: 2mm; }
+.dal-doc .role .covers { font-size: 3.7mm; line-height: 1.75; margin-top: 2.6mm; text-wrap: pretty; }
+.dal-doc .role .perks { list-style: none; margin-top: 3.4mm; display: flex; flex-direction: column; gap: 1.7mm; font-size: 3.45mm; }
+.dal-doc .role .perks li { display: flex; gap: 2.4mm; align-items: baseline; }
+.dal-doc .role .perks li::before { content: ""; flex: none; width: 1.4mm; height: 2.6mm; border: solid var(--sea); border-width: 0 .5mm .5mm 0; transform: rotate(45deg) translateY(-.4mm); }
+.dal-doc .badge { font-size: 3mm; font-weight: 700; padding: 1.2mm 3.2mm; border-radius: 10mm; background: var(--coffee); color: var(--floral); white-space: nowrap; }
+.dal-doc .role.taken { background: transparent; border-style: dashed; }
+.dal-doc .role.taken h4, .dal-doc .role.taken .type, .dal-doc .role.taken .covers, .dal-doc .role.taken .perks { opacity: .5; }
+/* 5-6 roles: three narrower cards per row */
+.dal-doc .roles.dense { grid-template-columns: repeat(6, 1fr); gap: 3.5mm; margin-top: 5.5mm; }
+.dal-doc .roles.dense .role { grid-column: span 2; padding: 4mm 4.4mm; }
+.dal-doc .roles.dense.n5 .role:nth-child(n+4) { grid-column: span 3; }
+.dal-doc .roles.dense .role .top { flex-wrap: wrap; gap: 0 2mm; }
+.dal-doc .roles.dense .role h4 { font-size: 5.2mm; }
+.dal-doc .roles.dense .role .amt { font-size: 5.2mm; }
+.dal-doc .roles.dense .role .covers { font-size: 3.3mm; line-height: 1.65; margin-top: 1.8mm; }
+.dal-doc .roles.dense .role .perks { font-size: 3.1mm; margin-top: 2.4mm; gap: 1.2mm; }
+.dal-doc .closing { margin-top: auto; padding-top: 6mm; display: flex; justify-content: center; align-items: center; font-family: var(--font-head); font-weight: 900; font-size: 11mm; color: var(--forest); }
+.dal-doc .closing img { height: 14.5mm; width: 14.5mm; margin-right: -.7mm; margin-left: 1.6mm; object-fit: contain; }
+
+/* 8 contact (dark) */
+.dal-doc .contact h2 { font-size: 19mm; }
+.dal-doc .contact .lead { color: var(--sea-pale); font-size: 5.2mm; line-height: 1.7; margin-top: 3mm; max-width: 160mm; text-wrap: balance; }
+.dal-doc .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 10mm; }
+.dal-doc .steps li { background: var(--forest-card); border-radius: 4mm; padding: 5mm 5.2mm; }
+.dal-doc .steps .n { width: 9mm; height: 9mm; border-radius: 50%; background: var(--sea); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 3.8mm; }
+.dal-doc .steps h4 { font-size: 5.6mm; margin-top: 3.4mm; line-height: 1.3; }
+.dal-doc .steps p { font-size: 3.4mm; line-height: 1.75; margin-top: 1.2mm; color: rgba(255,253,242,.78); text-wrap: pretty; }
+.dal-doc .deadline { margin-top: 6mm; background: var(--floral); color: var(--forest); border-radius: 4mm; padding: 4.6mm 6mm; display: flex; align-items: baseline; gap: 2mm 4mm; flex-wrap: wrap; }
+.dal-doc .deadline .k { font-weight: 600; font-size: 3.8mm; color: var(--coffee); }
+.dal-doc .deadline b { font-family: var(--font-head); font-weight: 900; font-size: 7mm; }
+.dal-doc .deadline .hj { font-size: 3.2mm; color: var(--coffee); }
+.dal-doc .contacts { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 4mm; margin-top: 6mm; }
+.dal-doc .contacts .c { border: .35mm solid rgba(255,253,242,.24); border-radius: 4mm; padding: 4.4mm 5mm; display: flex; flex-direction: column; gap: 1.4mm; min-width: 0; }
+.dal-doc .contacts .k { font-size: 3mm; color: var(--coffee-light); font-weight: 600; }
+.dal-doc .contacts .v { font-size: 3.8mm; font-weight: 600; align-self: flex-start; max-width: 100%; overflow-wrap: anywhere; }
+.dal-doc .bye { margin-block: auto; display: flex; flex-direction: column; align-items: center; gap: 3.5mm; }
+.dal-doc .bye img { width: 28mm; height: 28mm; object-fit: contain; }
+.dal-doc .bye .t { font-family: var(--font-head); font-weight: 900; font-size: 7mm; }
+
+/* ---------- line spacing ----------
+ * Thmanyah draws tails and dots about half an em below a line (ي ج ع ق) and marks a little over one em
+ * above it (أ ل ط, لأ, shadda, tanween), so two lines of a name need a line-height of 1.6 to stay
+ * apart. Alexandria needs 1.65 for its tails against tall letters and hamza. The mockup only had
+ * one-line names and used tighter values. Each rule below widens the line box and takes the same
+ * amount back from the margins, so a one-line text sits exactly where the mockup put it and only
+ * wrapped lines move apart. tests/typography.test.js measures the result.
+ */
+
+/*
+ * Thmanyah names. Chrome places the baseline a whole number of pixels below the top of the line box,
+ * so each pair of margins is worked out in pixels at 96 per inch for that font size: the top margin
+ * gives up what the baseline moved down, the bottom margin the rest of the added height.
+ */
+.dal-doc .cover h1 { line-height: 1.6; margin-top: -4.085mm; margin-bottom: -5.915mm; }
+.dal-doc .cover h1.len-m { margin-top: -2.763mm; margin-bottom: -4.837mm; }
+.dal-doc .cover h1.len-l { line-height: 1.6; margin-top: -1.44mm; margin-bottom: -3.49mm; }
+.dal-doc .inner h2 { line-height: 1.6; margin: -.675mm 0 -3.35mm; }
+.dal-doc .contact h2 { margin: -1.733mm 0 -4.317mm; }
+.dal-doc .journey h4 { line-height: 1.6; margin: .942mm 0 -1.462mm; }
+.dal-doc .journey.n4 h4 { margin: .142mm 0 -1.112mm; }
+.dal-doc .prog h4 { line-height: 1.6; margin: 2.542mm 0 -.862mm; }
+.dal-doc .programs.cols3 .prog h4 { margin: 2.206mm 0 -.826mm; }
+.dal-doc .reason h4 { line-height: 1.6; margin: 1.606mm 0 -.886mm; }
+.dal-doc .steps h4 { line-height: 1.6; margin: 2.606mm 0 -.886mm; }
+/* a role name on two lines needs 2px more than 1.6: «راعي» above «أهلًا» left .09mm. A whole pixel on each side keeps a one-line name where it was. */
+.dal-doc .role h4 { line-height: calc(1.6em + 2px); }
+.dal-doc .role .top { margin: calc(-1.058mm - 1px) 0 calc(-.862mm - 1px); }
+.dal-doc .roles.dense .role .top { margin: calc(-.794mm - 1px) 0 calc(-.766mm - 1px); gap: .6mm 2mm; }
+.dal-doc .uni .t { line-height: 1.6; margin: -.794mm 0 -1.287mm; }
+/* A long highlight title wraps inside 42% of the card instead of squeezing the text beside it. */
+.dal-doc .highlight .hk { line-height: 1.6; margin: -1.058mm 0 -1.189mm; white-space: normal; flex: none; max-width: 42%; }
+.dal-doc .highlights.multi .highlight .hk { margin: -.794mm 0 -1.232mm; }
+
+/*
+ * Room around a name, added only when its letters need it (the renderer sets the classes):
+ * .tail  a word ends in a deep tail (ي reaches .51em below the line), so the line under the name moves down
+ * .high  a hamza, madda or mark sits on a tall letter, so the cover title moves 1.6mm away from its label
+ * The sample's names have neither, so its pages keep the mockup's spacing.
+ */
+.dal-doc .cover h1.tail { margin-bottom: -.565mm; }
+.dal-doc .cover h1.high { margin-top: -2.485mm; }
+.dal-doc .cover h1.len-m.tail { margin-bottom: -1.137mm; }
+.dal-doc .cover h1.len-m.high { margin-top: -1.163mm; }
+.dal-doc .cover h1.len-l.tail { margin-bottom: -.945mm; }
+.dal-doc .cover h1.len-l.high { margin-top: .16mm; }
+.dal-doc .cover .eyebrow:has(+ h1.high) { margin-top: -1.6mm; }
+.dal-doc .inner h2.tail + .lead { margin-top: 5mm; }
+.dal-doc .inner h2.tail + .desc { margin-top: 4mm; }
+.dal-doc .contact h2.tail + .lead { margin-top: 6mm; }
+
+/* Alexandria texts that can wrap. */
+.dal-doc .tagline { line-height: 1.75; margin-top: 2.235mm; margin-bottom: -.225mm; }
+.dal-doc .pill { line-height: 1.6; padding-top: 1.571mm; padding-bottom: 1.103mm; }
+.dal-doc .inner .lead { line-height: 1.7; margin-top: 2.335mm; margin-bottom: -.235mm; }
+.dal-doc .contact .lead { margin-top: 3mm; margin-bottom: 0; }
+.dal-doc .stat .k { line-height: 1.65; margin-top: .935mm; margin-bottom: -.345mm; }
+.dal-doc .fact .v { line-height: 1.65; margin-top: .535mm; margin-bottom: -.32mm; }
+/* Keeps the comma of a number such as 1,200+ clear of the label under it. */
+.dal-doc .fact.big .k { margin-top: .3mm; }
+.dal-doc .journey .meta .by { line-height: 1.75; margin: -.794mm 0 -.837mm; }
+.dal-doc .journey.n4 p { line-height: 1.75; }
+.dal-doc .timeline .d { line-height: 1.6; margin-top: 2.671mm; margin-bottom: -.628mm; }
+.dal-doc .timeline .t { line-height: 1.6; margin-top: .271mm; margin-bottom: -.862mm; }
+.dal-doc .timeline .nt { line-height: 1.6; margin-top: .935mm; margin-bottom: -.671mm; }
+.dal-doc .datecard .t, .dal-doc .datecard .nt { line-height: 1.65; }
+.dal-doc .highlights.multi .highlight .hv { line-height: 1.75; }
+.dal-doc .logo-cell { line-height: 1.65; }
+.dal-doc .legend { gap: .089mm; margin-top: 2.471mm; margin-bottom: -.782mm; }
+.dal-doc .legend.cols2 { gap: .089mm 7mm; }
+.dal-doc .legend li { line-height: 1.6; }
+.dal-doc .legend i { margin-bottom: .254mm; }
+.dal-doc .role .perks { gap: .068mm; margin-top: 2.606mm; margin-bottom: -.838mm; }
+.dal-doc .role .perks li { line-height: 1.7; }
+.dal-doc .roles.dense .role .perks { gap: 0; margin-top: 1.77mm; margin-bottom: -.63mm; }
+.dal-doc .roles.dense .role .perks li { line-height: 1.6; }
+.dal-doc .roles.dense .role .covers { line-height: 1.75; }
+.dal-doc .contacts .v { line-height: 1.65; margin: -.529mm 0 -.978mm; }
+
+/* ---------- long content ---------- */
+/* The cover text starts at 167mm as in the mockup and grows upwards when it needs more than the space below. */
+.dal-doc .cover .head { top: auto; bottom: 38mm; min-height: 92mm; }
+/* A total of six digits or more puts its unit on a second line instead of leaving the box. */
+.dal-doc .total .num { flex-wrap: wrap; }
+/* A number of 6 characters or more on «من نحن» is set smaller, so it stays inside its box. */
+.dal-doc .stat .num.long { font-size: 8.4mm; }
+.dal-doc .stat .num.longer { font-size: 7mm; }
